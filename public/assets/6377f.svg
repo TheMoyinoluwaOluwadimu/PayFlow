@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="509" height="190.837" viewBox="0 0 509 190.837" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 6329">
+<g id="_Chart">
+<path id="Background base" d="M509 0.836939C428.416 5.76513 423.426 123.749 343.667 137.337C277.896 148.542 244.591 84.9375 178.333 91.8369C106.466 99.3205 83.4687 165.599 13 182.837H509V0.836939Z" fill="#CCE6E6"/>
+<path id="Background gradient" d="M509 0.836939C428.416 5.76513 423.426 123.749 343.667 137.337C277.896 148.542 244.591 84.9375 178.333 91.8369C106.466 99.3205 83.4687 165.599 13 182.837H509V0.836939Z" fill="url(#paint0_linear_0_1313)"/>
+<path id="Line" d="M15 182.75C85.0425 165.512 107.901 99.2336 179.333 91.75C245.191 84.8506 278.294 148.455 343.667 137.25C422.943 123.662 427.903 5.67822 508 0.750025" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#008080"/>
+</g>
+<line id="Line 6" x1="14.7786" y1="190.337" x2="508" y2="190.337" stroke="#D5D5D5"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1313" x1="261" y1="0.836939" x2="261" y2="182.837" gradientUnits="userSpaceOnUse">
+<stop offset="0.641167" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

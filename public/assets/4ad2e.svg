@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="mdi:bank">
+<rect width="64" height="64" rx="8" fill="#006B6B"/>
+<g id="Frame 1618871579" filter="url(#filter0_i_0_1345)">
+<rect x="4" y="3" width="57" height="58" rx="5" fill="url(#paint0_linear_0_1345)"/>
+</g>
+<path id="Vector" d="M32 16L17.5 23.619V26.6667H46.5V23.619M38.8684 29.7143V40.381H43.4474V29.7143M17.5 48H46.5V43.4286H17.5M29.7105 29.7143V40.381H34.2895V29.7143M20.5526 29.7143V40.381H25.1316V29.7143H20.5526Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_i_0_1345" x="4" y="3" width="57" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_1345"/>
+</filter>
+<linearGradient id="paint0_linear_0_1345" x1="32.5" y1="3" x2="32.5" y2="61" gradientUnits="userSpaceOnUse">
+<stop stop-color="#006B6B"/>
+<stop offset="1" stop-color="#025B5B"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,14 @@
+@font-face{font-family:"Inter:Regular";font-weight:400;font-display:swap;src:url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter:Medium";font-weight:500;font-display:swap;src:url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter:Semi Bold";font-weight:600;font-display:swap;src:url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Manrope:Regular";font-weight:400;font-display:swap;src:url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Manrope:Medium";font-weight:500;font-display:swap;src:url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Manrope:SemiBold";font-weight:600;font-display:swap;src:url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Manrope:Bold";font-weight:700;font-display:swap;src:url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans:Medium";font-weight:500;font-display:swap;src:url("../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans:SemiBold";font-weight:600;font-display:swap;src:url("../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans:Bold";font-weight:700;font-display:swap;src:url("../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans:ExtraBold";font-weight:800;font-display:swap;src:url("../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Poppins:Regular";font-weight:400;font-display:swap;src:url("../node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Poppins:Medium";font-weight:500;font-display:swap;src:url("../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Poppins:SemiBold";font-weight:600;font-display:swap;src:url("../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2") format("woff2")}
