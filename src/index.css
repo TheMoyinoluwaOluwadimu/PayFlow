@@ -1711,3 +1711,159 @@
 @media (prefers-reduced-motion: reduce) {
   .cf-reveal { clip-path: none; animation: none !important; }
 }
+
+/* hero email form + mobile menu actions (desktop: just the Get Started button) */
+.hero-form { display: contents; }
+.hero-form input,
+.hero-form .cta-arrow,
+.nav-actions { display: none; }
+
+/* ===== Mobile layout (matches the 393px design) ===== */
+@media (max-width: 640px) {
+  .intro-background::before,
+  .site-header::before { display: none; }
+  .site-header { width: calc(100% - 60px); height: 76px; z-index: 20; }
+  .header-actions { display: none; }
+  .site-header .menu-toggle {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 5px;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .site-header .menu-toggle:focus-visible { outline: 2px solid #5aa; outline-offset: 2px; }
+  .site-header .logo-crop { width: 136px; height: 31.9px; }
+  .site-header .menu-toggle span { width: 22px; height: 2px; background: #0b2a2a; border-radius: 1px; }
+  .main-nav { top: 70px; }
+  .main-nav.is-open .nav-actions { display: flex; gap: 10px; padding: 12px 12px 4px; }
+  .nav-actions button { flex: 1; width: auto; height: 40px; }
+
+  .hero { gap: 36px; padding: 22px 0 0; }
+  .hero-copy { text-align: center; }
+  .hero-copy h1 { font-size: 34px; line-height: 43px; letter-spacing: -1.7px; }
+  .hero-copy > p { max-width: 322px; margin: 0 auto; line-height: 20px; }
+
+  .hero-form { display: block; position: relative; width: 302px; max-width: 100%; margin: 35px auto 0; }
+  .hero-form input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    padding: 0 132px 0 14px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    background: #fff;
+    font: 400 14px "Manrope:Regular", sans-serif;
+    color: #001a1a;
+  }
+  .hero-form input::placeholder { color: #3a3a3a; opacity: 1; }
+  .hero-form input:focus { outline: 2px solid #5aa; outline-offset: 1px; }
+  .hero-form .hero-cta {
+    position: absolute; top: 0; right: 0;
+    width: 121px; height: 40px; margin: 0;
+    padding: 0 14px 0 11px; gap: 11px;
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+  .hero-form .cta-arrow { display: block; flex: none; width: 10px; height: 10px; margin-left: auto; margin-right: 1px; }
+
+  .hero-art { width: 302px; height: 246px; justify-self: center; }
+  .payment-demo { transform: scale(0.554); transform-origin: top left; }
+
+  .trusted { width: calc(100% - 58px); padding: 0; height: auto; margin-top: 36px; }
+  .trusted > img { max-width: 45px; max-height: 45px; }
+}
+
+@media (max-width: 350px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-form { width: 100%; }
+  .hero-art { width: 260px; height: 212px; }
+  .payment-demo { transform: scale(0.477); }
+}
+
+/* features: one card at a time with arrows on mobile (all three side by side on desktop) */
+.feature-carousel, .feature-viewport { display: contents; }
+.feature-nav { display: none; }
+@media (max-width: 640px) {
+  .feature-carousel { display: block; margin-top: 28px; }
+  .feature-viewport { display: block; overflow: hidden; touch-action: pan-y; }
+  .feature-grid {
+    display: flex;
+    gap: 12px;
+    margin-top: 0;
+    transform: translateX(calc(var(--i, 0) * (-100% - 12px)));
+    transition: transform 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .feature-grid article {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    min-height: 210px;
+    padding: 26px 24px 28px;
+    background: #fff;
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+  }
+  .feature-grid h3 { margin: 14px 0 10px; }
+  /* same rise-in as desktop, replayed each time a point becomes the active card;
+     the outgoing card keeps its content until it has slid out of view */
+  .features.in .feature-grid article:not(.is-active) .feature-icon,
+  .features.in .feature-grid article:not(.is-active) h3,
+  .features.in .feature-grid article:not(.is-active) p {
+    clip-path: inset(100% -8px -8px -8px);
+    translate: 0 14px;
+    transition: clip-path 0s linear 450ms, translate 0s linear 450ms;
+  }
+  .feature-carousel.interacted .feature-grid article.is-active .feature-icon { transition-delay: 160ms; }
+  .feature-carousel.interacted .feature-grid article.is-active h3 { transition-delay: 280ms; }
+  .feature-carousel.interacted .feature-grid article.is-active p { transition-delay: 420ms; }
+  .feature-grid p { max-width: none; }
+  .feature-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+  .feature-arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #80bfbf;
+    border-radius: 50%;
+    background: #fff;
+    color: #006b6b;
+    transition: background-color 200ms ease, transform 150ms ease;
+  }
+  .feature-arrow:hover { background: #f0f9f9; }
+  .feature-arrow:active { transform: scale(0.94); }
+  .feature-dots { display: flex; align-items: center; gap: 8px; }
+  .feature-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: #cfe3e3;
+    transition: width 300ms ease, background-color 300ms ease;
+  }
+  .feature-dot.on { width: 22px; background: #006b6b; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .feature-grid, .feature-dot { transition: none; }
+}
+
+/* mobile: size the heading so "A payment experience" / "built for growth." stays on two lines */
+@media (max-width: 640px) {
+  .feature-heading h2 { font-size: min(30px, calc((100vw - 98px) / 10.8)); }
+}
+
+/* mobile: smaller illustration, one fixed box so all three images fit and the layout doesn't jump */
+@media (max-width: 640px) {
+  .walkthrough-grid { gap: 24px; }
+  .walkthrough-art { width: 230px; max-width: 100%; height: 190px; margin: 0 auto; }
+  .walkthrough-art .step-art { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+  .walkthrough-art .drawn-arrow { transform: scale(0.45); transform-origin: top right; }
+}

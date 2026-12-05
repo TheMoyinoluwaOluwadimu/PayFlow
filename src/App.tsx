@@ -80,6 +80,10 @@ function Logo({ mark = false }: { mark?: boolean }) {
 export default function App() {
   const [annual, setAnnual] = useState(false);
   const [step, setStep] = useState(0);
+  const [feat, setFeat] = useState(0);
+  const swipeX = useRef<number | null>(null);
+  const [featTouched, setFeatTouched] = useState(false);
+  const goFeat = (n: number) => { setFeatTouched(true); setFeat((n + features.length) % features.length); };
   const [period, setPeriod] = useState("6 Months");
   const [replay, setReplay] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -151,6 +155,14 @@ export default function App() {
                 {label}
               </a>
             ))}
+            <div className="nav-actions">
+              <button className="outline" onClick={() => { setMenuOpen(false); open("Log in"); }}>
+                Log in
+              </button>
+              <button className="primary" onClick={() => { setMenuOpen(false); open("Sign Up"); }}>
+                Sign Up
+              </button>
+            </div>
           </nav>
           <div className="header-actions">
             <button className="outline" onClick={() => open("Log in")}>
@@ -188,9 +200,22 @@ export default function App() {
                 <br className="desktop-break" /> simplify payments, and keep cash flowing without
                 stress.
               </p>
-              <button className="primary hero-cta" onClick={() => open("Get Started")}>
-                Get Started
-              </button>
+              <div className="hero-form">
+                <input
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder="Your business email"
+                  aria-label="Your business email"
+                  onKeyDown={(e) => { if (e.key === "Enter") open("Get Started"); }}
+                />
+                <button className="primary hero-cta" onClick={() => open("Get Started")}>
+                  Get Started
+                  <svg className="cta-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2 10L10 2M3.5 2H10V8.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
             </div>
             <div className="hero-art">
               <PaymentDemo />
@@ -221,16 +246,53 @@ export default function App() {
                 </p>
               </div>
             </div>
-            <div className="feature-grid">
-              {features.map(([icon, title, description]) => (
-                <article key={title}>
-                  <div className="feature-icon">
-                    <img src={asset(icon)} alt="" />
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
+            <div className={`feature-carousel${featTouched ? " interacted" : ""}`}>
+              <div
+                className="feature-viewport"
+                onTouchStart={(e) => { swipeX.current = e.touches[0].clientX; }}
+                onTouchEnd={(e) => {
+                  if (swipeX.current === null) return;
+                  const dx = e.changedTouches[0].clientX - swipeX.current;
+                  swipeX.current = null;
+                  if (Math.abs(dx) > 40) goFeat(feat + (dx < 0 ? 1 : -1));
+                }}
+              >
+                <div className="feature-grid" style={{ "--i": feat } as React.CSSProperties}>
+                  {features.map(([icon, title, description], i) => (
+                    <article key={title} className={feat === i ? "is-active" : ""} aria-label={`${i + 1} of ${features.length}`}>
+                      <div className="feature-icon">
+                        <img src={asset(icon)} alt="" />
+                      </div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <div className="feature-nav">
+                <button className="feature-arrow" aria-label="Previous point" onClick={() => goFeat(feat - 1)}>
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M11 3.5L5.5 9L11 14.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                <div className="feature-dots" role="tablist" aria-label="Choose a point">
+                  {features.map(([, title], i) => (
+                    <button
+                      key={title}
+                      role="tab"
+                      aria-selected={feat === i}
+                      aria-label={title}
+                      className={`feature-dot${feat === i ? " on" : ""}`}
+                      onClick={() => goFeat(i)}
+                    />
+                  ))}
+                </div>
+                <button className="feature-arrow" aria-label="Next point" onClick={() => goFeat(feat + 1)}>
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M7 3.5L12.5 9L7 14.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </section>
           <section id="customers" className="benefits">
